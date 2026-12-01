@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration - Noël</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 20px; background: #0a1030; color: white; }
+    .card { background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; max-width: 400px; margin: auto; }
+    h1 { color: gold; }
+  </style>
+</head>
+<body>
+  <div class="card" id="contenu">
+    <h1>Vérification...</h1>
+  </div>
+
+  <script>
+    // Votre mot de passe secret
+    const MOT_DE_PASSE = "admis2026"; 
+    
+    const code = prompt("Entrez le code Admis :");
+    if (code !== MOT_DE_PASSE) {
+      document.getElementById('contenu').innerHTML = "<h1>Accès refusé</h1>";
+    } else {
+      document.getElementById('contenu').innerHTML = `
+        <h1>Bienvenue Admin</h1>
+        <p>Vous êtes connecté.</p>
+        <p>Utilisez Claude pour gérer les scans et les points.</p>
+        <p style="margin-top: 20px; font-size: 14px; color: gray;">Garde ce mot de passe pour toi.</p>
+      `;
+    }
+  </script>
+</body>
+</html>
