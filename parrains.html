@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Parrain - Noël</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 20px; background: #0a1030; color: white; }
+    .card { background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; max-width: 400px; margin: auto; }
+    h1 { color: gold; }
+    .btn { background: gold; color: #000; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block; margin-top: 20px;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Espace Parrain</h1>
+    <p>Bienvenue ! Vous avez droit à <strong>1 place</strong>.</p>
+    <p>Pour inviter quelqu'un, envoyez-lui ce lien :</p>
+    
+    <!-- Le script va récupérer le nom du parrain dans le lien -->
+    <p id="lienParrain" style="background:white; color:black; padding:10px; border-radius:5px; word-break: break-all;"></p>
+    
+    <p>Quand votre invité s'inscrira sur la page principale, il devra indiquer votre nom.</p>
+  </div>
+
+  <script>
+    // On récupère le nom du parrain dans le lien (ex: ?nom=Paul)
+    const urlParams = new URLSearchParams(window.location.search);
+    const nomParrain = urlParams.get('nom') || "VotreNom";
+    
+    // On affiche le lien à partager
+    const lien = window.location.origin + window.location.pathname.replace('parrains.html', '') + "?parrain=" + nomParrain;
+    document.getElementById('lienParrain').innerText = lien;
+  </script>
+</body>
+</html>
